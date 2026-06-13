@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Coffee - Premium Ratings</title>
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons for modern UI icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <!-- Vanilla stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Premium Glassmorphic Header -->
+        <header class="app-header">
+            <div class="brand">
+                <i class="bx bxs-coffee-togo brand-icon"></i>
+                <div class="brand-text">
+                    <h1>Aura Coffee</h1>
+                    <p>Discover & Rate the Finest Brews</p>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-add" id="openModalBtn">
+                <i class="bx bx-plus"></i> Suggest a Brew
+            </button>
+        </header>
+
+        <!-- Main Dashboard Controller -->
+        <section class="controls-panel">
+            <!-- Search Bar -->
+            <div class="search-box">
+                <i class="bx bx-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search coffees by name or description...">
+            </div>
+
+            <!-- Filter and Sort Group -->
+            <div class="filter-sort-group">
+                <!-- Category Filters -->
+                <div class="filter-tabs" id="filterTabs">
+                    <button class="filter-tab active" data-category="all">All</button>
+                    <button class="filter-tab" data-category="Hot">Hot</button>
+                    <button class="filter-tab" data-category="Cold">Cold</button>
+                    <button class="filter-tab" data-category="Specialty">Specialty</button>
+                </div>
+
+                <!-- Sort Control -->
+                <div class="sort-select-wrapper">
+                    <label for="sortSelect"><i class="bx bx-sort-alt-2"></i></label>
+                    <select id="sortSelect" class="sort-select">
+                        <option value="popularity">Most Popular</option>
+                        <option value="alphabetical">Alphabetical (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Coffee Feed Grid -->
+        <main class="coffee-feed">
+            <!-- Loader State -->
+            <div class="status-message" id="loader">
+                <i class="bx bx-loader-alt bx-spin loader-icon"></i>
+                <p>Pouring fresh ratings...</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="status-message hidden" id="emptyState">
+                <i class="bx bx-coffee-bean empty-icon"></i>
+                <h3>No Brews Found</h3>
+                <p>Try adjusting your search query or filters.</p>
+            </div>
+
+            <!-- Cards Container -->
+            <div class="coffee-grid hidden" id="coffeeGrid">
+                <!-- Injected via app.js -->
+            </div>
+        </main>
+
+        <!-- Premium Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Aura Coffee Lounge. All ratings are stored securely in SQLite.</p>
+        </footer>
+    </div>
+
+    <!-- Suggest Coffee Modal (Dialog) -->
+    <div class="modal-backdrop hidden" id="coffeeModal">
+        <div class="modal-card">
+            <header class="modal-header">
+                <h2>Suggest a New Brew</h2>
+                <button class="btn-close" id="closeModalBtn"><i class="bx bx-x"></i></button>
+            </header>
+            
+            <form id="addCoffeeForm" class="modal-form">
+                <div class="form-group">
+                    <label for="coffeeName">Coffee Name</label>
+                    <input type="text" id="coffeeName" required placeholder="e.g. Spanish Latte, Nitro Cold Brew..." maxlength="50">
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="coffeeCategory">Category</label>
+                        <select id="coffeeCategory" required>
+                            <option value="Hot">Hot</option>
+                            <option value="Cold">Cold</option>
+                            <option value="Specialty">Specialty</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coffeeImage">Visual Asset</label>
+                        <select id="coffeeImage" required>
+                            <option value="/static/images/espresso.png">Espresso Image</option>
+                            <option value="/static/images/cappuccino.png">Cappuccino Image</option>
+                            <option value="/static/images/latte.png">Latte Image</option>
+                            <option value="/static/images/flat_white.png">Flat White Image</option>
+                            <option value="/static/images/cold_brew.png">Cold Brew Image</option>
+                            <option value="/static/images/affogato.png">Affogato Image</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="coffeeDescription">Description</label>
+                    <textarea id="coffeeDescription" rows="3" required placeholder="Describe flavor profiles, notes, milk type, or toppings..." maxlength="300"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Brew</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Overlay -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
